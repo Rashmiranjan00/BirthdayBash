@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
+import { HeartLoader } from './HeartLoader';
+
 const steps = [
   "Loading Girlfriend Appreciation System...",
   "Scanning for the cutest human...",
@@ -40,11 +42,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-surface to-surface-container-high"
     >
       <div className="max-w-md w-full px-8 text-center space-y-8">
-        <div className="relative w-24 h-24 mx-auto flex items-center justify-center">
-          <span className="material-symbols-outlined text-primary text-[7.5rem] leading-none animate-heartbeat" style={{ fontVariationSettings: "'FILL' 1" }}>
-            favorite
-          </span>
-        </div>
+        <HeartLoader />
         <div className="space-y-4">
           <div className="w-full h-16 relative">
             <svg className="w-full h-full" viewBox="0 0 200 60" preserveAspectRatio="xMidYMid meet">

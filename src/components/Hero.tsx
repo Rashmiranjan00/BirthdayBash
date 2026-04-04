@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { HeartLoader } from './HeartLoader';
 
 interface HeroProps {
   onScrollClick: () => void;
@@ -45,6 +46,9 @@ const ambientHearts = [
 ];
 
 export const Hero: React.FC<HeroProps> = ({ onScrollClick }) => {
+  const [beachLoaded, setBeachLoaded] = useState(false);
+  const [cakeLoaded, setCakeLoaded] = useState(false);
+
   return (
     <section className="relative px-6 max-w-7xl mx-auto flex flex-col items-center text-center pb-24" id="hero">
       {/* Background decorations */}
@@ -127,21 +131,25 @@ export const Hero: React.FC<HeroProps> = ({ onScrollClick }) => {
         transition={{ duration: 0.8, delay: 0.4 }}
         className="mt-20 w-full grid grid-cols-12 gap-8 items-center"
       >
-        <div className="col-span-12 md:col-span-7 relative group ml-[-20px] md:ml-0">
+        <div className="col-span-12 md:col-span-7 relative group ml-[-20px] md:ml-0 min-h-[300px] flex items-center justify-center">
           <div className="absolute -inset-4 bg-primary-container/40 rounded-[3rem] -rotate-3 -z-10 transition-transform group-hover:rotate-0"></div>
+          {!beachLoaded && <HeartLoader sizeClass="text-5xl" wrapperClass="w-16 h-16 absolute" />}
           <img 
-            className="w-full h-auto rounded-[3rem]" 
+            className={`w-full h-auto rounded-[3rem] transition-opacity duration-500 ${beachLoaded ? 'opacity-100' : 'opacity-0'}`} 
             alt="couple kissing on the beach" 
             src="/hero-beach.jpg"
+            onLoad={() => setBeachLoaded(true)}
           />
         </div>
         <div className="col-span-12 md:col-span-5 space-y-6">
-          <div className="relative translate-y-12 md:translate-y-8 group mr-[-30px] md:mr-0 z-10 md:ml-[-40px]">
+          <div className="relative translate-y-12 md:translate-y-8 group mr-[-30px] md:mr-0 z-10 md:ml-[-40px] min-h-[300px] flex items-center justify-center">
             <div className="absolute -inset-4 bg-secondary-container rounded-[3rem] rotate-3 -z-10 transition-transform group-hover:rotate-0"></div>
+            {!cakeLoaded && <HeartLoader sizeClass="text-5xl" wrapperClass="w-16 h-16 absolute" />}
             <img 
-              className="w-full h-auto rounded-[3rem]" 
+              className={`w-full h-auto rounded-[3rem] transition-opacity duration-500 ${cakeLoaded ? 'opacity-100' : 'opacity-0'}`} 
               alt="couple kissing indoors with a cake and candles" 
               src="/hero-cake.jpg"
+              onLoad={() => setCakeLoaded(true)}
             />
           </div>
         </div>

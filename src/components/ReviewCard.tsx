@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { HeartLoader } from './HeartLoader';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export const ReviewCard: React.FC = () => {
   const [showAuthPopup, setShowAuthPopup] = useState(false);
   const [activeChips, setActiveChips] = useState<string[]>([]);
+  const [avatarLoaded, setAvatarLoaded] = useState(false);
   let clickCount = 0;
 
   const handleStarClick = () => {
@@ -122,8 +124,14 @@ export const ReviewCard: React.FC = () => {
             <div className="space-y-10 relative z-10">
               <div className="flex justify-between items-start">
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-[3rem] bg-primary-container flex items-center justify-center overflow-hidden">
-                    <img className="w-full h-full object-cover" alt="close up of a couple indoors" src="/hero-cake.jpg"/>
+                  <div className="w-16 h-16 rounded-[3rem] bg-primary-container/20 flex items-center justify-center overflow-hidden relative">
+                    {!avatarLoaded && <HeartLoader sizeClass="text-[2rem]" wrapperClass="w-8 h-8 absolute" />}
+                    <img 
+                      className={`w-full h-full object-cover transition-opacity duration-300 ${avatarLoaded ? 'opacity-100' : 'opacity-0'}`} 
+                      alt="close up of a couple indoors" 
+                      src="/hero-cake.jpg"
+                      onLoad={() => setAvatarLoaded(true)}
+                    />
                   </div>
                   <div className="space-y-1">
                      <h3 className="font-extrabold text-[#75525b] font-headline text-2xl tracking-[-0.02em]">The Boyfriend</h3>
