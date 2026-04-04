@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, CheckCircle, Plus, X, Heart, ShieldCheck } from 'lucide-react';
+import { SecretMessageModal } from './SecretMessageModal';
 
 
 export const ReviewCard: React.FC = () => {
   const [starClicks, setStarClicks] = useState(0);
   const [showModal, setShowModal] = useState(false);
-  const [showEasterEgg, setShowEasterEgg] = useState(false);
+  const [showSecretMessage, setShowSecretMessage] = useState(false);
 
   const handleStarClick = () => {
     const newClicks = starClicks + 1;
     setStarClicks(newClicks);
-    if (newClicks >= 5 && !showEasterEgg) {
-      setShowEasterEgg(true);
+    if (newClicks >= 5) {
+      setShowSecretMessage(true);
+      setStarClicks(0);
     }
   };
 
@@ -113,31 +115,9 @@ export const ReviewCard: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* Easter Egg Overlay */}
-        <AnimatePresence>
-          {showEasterEgg && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="bg-pink-100 border-t border-pink-200 overflow-hidden"
-            >
-              <div className="p-6 text-center">
-                <p className="text-pink-700 font-semibold mb-2">✨ You found the secret message! ✨</p>
-                <p className="text-pink-900 text-lg italic">
-                  "I love you more than words can say. You're my favorite notification." ❤️
-                </p>
-                <button
-                  onClick={() => setShowEasterEgg(false)}
-                  className="mt-3 text-sm text-pink-500 hover:text-pink-700 underline"
-                >
-                  Hide message
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.div>
+
+      <SecretMessageModal isOpen={showSecretMessage} onClose={() => setShowSecretMessage(false)} />
 
       {/* Access Denied Modal */}
       <AnimatePresence>
