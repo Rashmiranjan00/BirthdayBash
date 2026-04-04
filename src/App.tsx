@@ -4,6 +4,8 @@ import Confetti from 'react-confetti';
 import { LoadingScreen } from './components/LoadingScreen';
 import { Hero } from './components/Hero';
 import { ReviewCard } from './components/ReviewCard';
+import { MoodDetector } from './components/MoodDetector';
+import { ApologyGenerator } from './components/ApologyGenerator';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -50,6 +52,10 @@ function App() {
             <Hero onScrollClick={scrollToReview} />
             <div ref={reviewRef}>
               <ReviewCard />
+            </div>
+            <div className="w-full bg-gray-50 border-t border-gray-100 flex flex-col items-center">
+              <MoodDetector />
+              <ApologyGenerator />
             </div>
           </main>
 
