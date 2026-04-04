@@ -1,160 +1,190 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Star, CheckCircle, Plus, X, Heart, ShieldCheck } from 'lucide-react';
-import { SecretMessageModal } from './SecretMessageModal';
-
 
 export const ReviewCard: React.FC = () => {
-  const [starClicks, setStarClicks] = useState(0);
-  const [showModal, setShowModal] = useState(false);
-  const [showSecretMessage, setShowSecretMessage] = useState(false);
+  const [showAuthPopup, setShowAuthPopup] = useState(false);
+  const [activeChips, setActiveChips] = useState<string[]>([]);
+  let clickCount = 0;
 
   const handleStarClick = () => {
-    const newClicks = starClicks + 1;
-    setStarClicks(newClicks);
-    if (newClicks >= 5) {
-      setShowSecretMessage(true);
-      setStarClicks(0);
+    clickCount++;
+    if (clickCount === 5) {
+      document.dispatchEvent(new CustomEvent('triggerEasterEgg'));
+      clickCount = 0;
     }
+    setTimeout(() => { if(clickCount > 0) clickCount--; }, 3000);
   };
 
+  const toggleChip = (chip: string) => {
+    setActiveChips(prev => 
+      prev.includes(chip) ? prev.filter(c => c !== chip) : [...prev, chip]
+    );
+  };
+
+  const vibeTags = ["Funny", "Heartfelt", "Beautiful", "Always Right"];
+
   return (
-    <section className="py-20 px-4 bg-gray-50 flex justify-center items-center font-sans">
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-        className="max-w-2xl w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 relative"
-      >
-        {/* Header Ribbon / Badge */}
-        <div className="bg-gradient-to-r from-pink-500 to-rose-400 p-4 text-white flex items-center justify-center gap-2 shadow-inner">
-          <ShieldCheck className="w-5 h-5" />
-          <span className="font-bold tracking-wide uppercase text-sm">Certified Boyfriend Approved</span>
-        </div>
-
-        <div className="p-8 md:p-10">
-          <div className="flex flex-col md:flex-row md:items-start justify-between mb-8 gap-6">
-            <div>
-              <p className="text-gray-500 text-sm font-medium mb-1 tracking-wide uppercase">Product Review</p>
-              <h2 className="text-3xl font-black text-gray-900 mb-2">Best Girlfriend Ever™</h2>
-
-              <div
-                className="flex items-center gap-1 cursor-pointer group"
-                onClick={handleStarClick}
-                title="Hint: Click the stars!"
-              >
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <motion.div whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} key={star}>
-                    <Star className="w-6 h-6 fill-yellow-400 text-yellow-400 group-hover:fill-yellow-300 transition-colors" />
-                  </motion.div>
-                ))}
-                <span className="ml-2 font-bold text-gray-700 text-lg">5.0</span>
-                <span className="text-gray-400 text-sm ml-1">/ 5</span>
+    <section className="px-6 max-w-7xl mx-auto py-12" id="review">
+      <div className="flex flex-col md:flex-row gap-12 items-start">
+        {/* Product Detail Column */}
+        <div className="w-full md:w-1/2 space-y-12">
+          <div className="space-y-6">
+            <div className="flex items-center gap-4">
+              <h2 className="text-[2rem] font-extrabold text-primary font-headline tracking-[-0.02em]">Best Girlfriend Ever™</h2>
+              <div className="w-12 h-12 rounded-[3rem] bg-primary-container flex items-center justify-center text-primary shadow-inner">
+                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
               </div>
             </div>
+            
+            {/* Vibe Tags Interactive Chips */}
+            <div className="flex flex-wrap gap-3">
+              {vibeTags.map(chip => {
+                const isActive = activeChips.includes(chip);
+                return (
+                  <button 
+                    key={chip}
+                    onClick={() => toggleChip(chip)}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-bold transition-all duration-300 ${
+                      isActive ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container-high text-on-surface-variant'
+                    }`}
+                  >
+                    {chip}
+                  </button>
+                );
+              })}
+            </div>
 
-            {/* Product Image Placeholder */}
-            <div className="w-24 h-24 rounded-2xl bg-pink-50 flex items-center justify-center flex-shrink-0 border-2 border-pink-100 shadow-sm">
-              <Heart className="w-10 h-10 text-pink-300 fill-pink-200" />
+            <div className="flex items-center gap-2 text-primary cursor-pointer mt-4" id="rating-stars" onClick={handleStarClick}>
+              <div className="flex">
+                {[1,2,3,4,5].map(i => (
+                  <span key={i} className="material-symbols-outlined text-[#d23d78]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                ))}
+              </div>
+              <span className="font-bold font-headline">5.0 / 5.0 Rating</span>
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-10">
+          {/* Bento Pros & Cons */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             {/* Pros */}
-            <div className="space-y-4">
-              <h3 className="font-bold text-gray-900 flex items-center gap-2 text-lg">
-                <CheckCircle className="w-5 h-5 text-green-500" />
-                Pros
-              </h3>
-              <ul className="space-y-3">
-                {['Cute smile', 'Best hugs', 'Laughs at my bad jokes', 'Makes life better'].map((pro, i) => (
-                  <motion.li
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 }}
-                    key={i}
-                    className="flex items-start gap-2 text-gray-600 bg-green-50 px-3 py-2 rounded-lg"
-                  >
-                    <span className="text-green-500 mt-0.5">•</span> {pro}
-                  </motion.li>
-                ))}
+            <div className="bg-surface-container-low p-8 rounded-[3rem] space-y-4">
+              <div className="flex items-center gap-2 text-primary font-bold">
+                <span className="material-symbols-outlined">check_circle</span>
+                <span className="tracking-[0.05em] text-xs uppercase font-label">The Pros</span>
+              </div>
+              <ul className="space-y-4 text-secondary-dim font-medium text-lg pt-2 leading-[1.6]">
+                <li className="flex items-start gap-3"><span className="text-primary text-sm mt-1">✦</span> Cute smile</li>
+                <li className="flex items-start gap-3"><span className="text-primary text-sm mt-1">✦</span> Best hugs in the world</li>
+                <li className="flex items-start gap-3"><span className="text-primary text-sm mt-1">✦</span> Laughs at my bad jokes</li>
+                <li className="flex items-start gap-3"><span className="text-primary text-sm mt-1">✦</span> Makes life so much better</li>
               </ul>
             </div>
-
             {/* Cons */}
-            <div className="space-y-4">
-              <h3 className="font-bold text-gray-900 flex items-center gap-2 text-lg">
-                <X className="w-5 h-5 text-red-400" />
-                Cons
-              </h3>
-              <ul className="space-y-3">
-                {['Gets on my nerve', 'Always right in arguments', 'Too adorable to handle'].map((con, i) => (
-                  <motion.li
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 }}
-                    key={i}
-                    className="flex items-start gap-2 text-gray-600 bg-red-50 px-3 py-2 rounded-lg"
-                  >
-                    <span className="text-red-400 mt-0.5">•</span> {con}
-                  </motion.li>
-                ))}
+            <div className="bg-surface-container-low p-8 rounded-[3rem] space-y-4">
+              <div className="flex items-center gap-2 text-error font-bold">
+                <span className="material-symbols-outlined">cancel</span>
+                <span className="tracking-[0.05em] text-xs uppercase font-label">The Cons</span>
+              </div>
+              <ul className="space-y-4 text-secondary-dim font-medium text-lg pt-2 leading-[1.6]">
+                <li className="flex items-start gap-3"><span className="text-error text-sm mt-1">✦</span> Hits my nerve</li>
+                <li className="flex items-start gap-3"><span className="text-error text-sm mt-1">✦</span> Always wins arguments</li>
+                <li className="flex items-start gap-3"><span className="text-error text-sm mt-1">✦</span> Too adorable to handle</li>
               </ul>
             </div>
           </div>
 
-          <motion.div className="flex justify-center" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <button
-              onClick={() => setShowModal(true)}
-              className="flex items-center gap-2 border-2 border-gray-900 text-gray-900 font-bold px-8 py-4 rounded-xl hover:bg-gray-900 hover:text-white transition-colors w-full md:w-auto justify-center"
-            >
-              <Plus className="w-5 h-5" />
-              Add Your Review
-            </button>
-          </motion.div>
+          <div className="flex items-center gap-6 pt-4">
+            <div className="relative w-24 h-24">
+              <svg className="w-full h-full animate-[spin_10s_linear_infinite]" viewBox="0 0 100 100">
+                <path d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent" id="circlePath"></path>
+                <text className="fill-primary font-bold text-[10px] tracking-[0.2em] font-label">
+                  <textPath href="#circlePath">CERTIFIED BOYFRIEND APPROVED • </textPath>
+                </text>
+              </svg>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="material-symbols-outlined text-primary text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+              </div>
+            </div>
+            <div>
+              <p className="text-primary font-bold font-headline">Boyfriend Verification</p>
+              <p className="text-secondary text-sm">Authenticity checked by the guy who loves her most.</p>
+            </div>
+          </div>
         </div>
 
-      </motion.div>
-
-      <SecretMessageModal isOpen={showSecretMessage} onClose={() => setShowSecretMessage(false)} />
-
-      {/* Access Denied Modal */}
-      <AnimatePresence>
-        {showModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/40 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full relative"
-            >
-              <button
-                onClick={() => setShowModal(false)}
-                className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 bg-gray-100 p-1 rounded-full transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="w-16 h-16 bg-red-100 text-red-500 rounded-full flex items-center justify-center mb-6 mx-auto">
-                <ShieldCheck className="w-8 h-8" />
+        {/* Interactive Signature Component: "The Love Review Card" Column */}
+        <div className="w-full md:w-1/2">
+          {/* Glass background layout overlapping lavendar secondary_fixed */}
+          <div className="relative rounded-[3rem] overflow-hidden p-10 bg-secondary-fixed shadow-[0_20px_40px_rgba(210,61,120,0.08)]">
+            <div className="absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-[24px]"></div>
+            <div className="absolute top-0 right-[-20px] w-48 h-48 bg-primary-container/30 rounded-bl-full z-0 transition-transform hover:scale-110 duration-500"></div>
+            
+            <div className="space-y-10 relative z-10">
+              <div className="flex justify-between items-start">
+                <div className="flex items-center gap-4">
+                  <div className="w-16 h-16 rounded-[3rem] bg-primary-container flex items-center justify-center overflow-hidden">
+                    <img className="w-full h-full object-cover" alt="close up of a couple indoors" src="/hero-cake.jpg"/>
+                  </div>
+                  <div className="space-y-1">
+                     <h3 className="font-extrabold text-[#75525b] font-headline text-2xl tracking-[-0.02em]">The Boyfriend</h3>
+                     <p className="text-secondary text-xs tracking-[0.05em] uppercase font-label font-bold">Verified Reviewer</p>
+                  </div>
+                </div>
+                <span className="text-[0.65rem] uppercase tracking-[0.05em] text-primary font-bold border border-primary/20 px-3 py-1 rounded-full font-label ghost-border mt-2">DATE: TODAY</span>
               </div>
 
-              <h3 className="text-xl font-bold text-center text-gray-900 mb-2">Access Denied</h3>
-              <p className="text-center text-gray-600">
-                Sorry, only the boyfriend is authorized to review this product.
-              </p>
+              <div className="flex gap-2 text-primary-dim">
+                {[1,2,3,4,5].map(i => (
+                  <span key={i} className="material-symbols-outlined text-[2rem]" style={{ fontVariationSettings: "'FILL' 1" }}>favorite</span>
+                ))}
+              </div>
 
-              <button
-                onClick={() => setShowModal(false)}
-                className="mt-6 w-full bg-gray-900 text-white font-semibold py-3 rounded-xl hover:bg-gray-800 transition-colors"
+              <div className="space-y-6">
+                <p className="text-[1.1rem] font-medium text-[#75525b] leading-[1.6] font-body">
+                  "I searched the entire database, analyzed 8 billion possibilities, and the results are conclusive: there is no one else like her. 10/10 would choose every single time."
+                </p>
+              </div>
+
+              <button 
+                className="w-full py-5 rounded-full btn-primary-gradient text-on-primary font-bold text-lg hover:scale-105 transition-all duration-300"
+                onClick={() => setShowAuthPopup(true)}
               >
-                Understood
+                Add Your Review
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Hidden Popup for Auth */}
+      <AnimatePresence>
+        {showAuthPopup && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[110] flex items-center justify-center p-6 glass-modal"
+          >
+            <motion.div 
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="bg-surface-container-lowest p-12 rounded-[3rem] max-w-sm w-full text-center space-y-6 shadow-ambient"
+            >
+              <span className="material-symbols-outlined text-error text-6xl">lock_person</span>
+              <h4 className="text-3xl font-extrabold text-primary font-headline">Access Denied</h4>
+              <p className="text-secondary leading-[1.6]">Sorry, only the boyfriend is authorized to review this product. Please consult with the management.</p>
+              <button 
+                className="w-full py-4 rounded-full btn-primary-gradient text-on-primary font-bold mt-4"
+                onClick={() => setShowAuthPopup(false)}
+              >
+                Understood (I'm jealous)
               </button>
             </motion.div>
-          </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </section>
   );
 };
+
