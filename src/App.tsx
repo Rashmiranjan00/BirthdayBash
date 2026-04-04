@@ -12,7 +12,7 @@ function App() {
   const [showConfetti, setShowConfetti] = useState(false);
   const [showEasterEgg, setShowEasterEgg] = useState(false);
   const [activeNav, setActiveNav] = useState('hero');
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(true);
 
   useEffect(() => {
     const handleEasterEgg = () => {
