@@ -64,7 +64,7 @@ export const SecretMessageModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
               <h3 className="text-2xl font-black text-center text-gray-900 mb-2">Secret Level Unlocked ❤️</h3>
               <p className="text-center text-pink-600 font-semibold mb-6">
-                Congratulations. You discovered the hidden boyfriend feelings.
+                Congratulations. You discovered the hidden Duddu feelings.
               </p>
 
               <div className="bg-gradient-to-b from-pink-50 to-white p-6 rounded-2xl mb-8 border border-pink-100 shadow-sm w-full">

@@ -100,7 +100,7 @@ export const ReviewCard: React.FC = () => {
               <svg className="w-full h-full animate-[spin_10s_linear_infinite]" viewBox="0 0 100 100">
                 <path d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent" id="circlePath"></path>
                 <text className="fill-primary font-bold text-[10px] tracking-[0.2em] font-label">
-                  <textPath href="#circlePath">CERTIFIED BOYFRIEND APPROVED • </textPath>
+                  <textPath href="#circlePath">CERTIFIED DUDDU APPROVED • </textPath>
                 </text>
               </svg>
               <div className="absolute inset-0 flex items-center justify-center">
@@ -108,7 +108,7 @@ export const ReviewCard: React.FC = () => {
               </div>
             </div>
             <div>
-              <p className="text-primary font-bold font-headline">Boyfriend Verification</p>
+              <p className="text-primary font-bold font-headline">Duddu Verification</p>
               <p className="text-secondary text-sm">Authenticity checked by the guy who loves her most.</p>
             </div>
           </div>
@@ -134,7 +134,7 @@ export const ReviewCard: React.FC = () => {
                     />
                   </div>
                   <div className="space-y-1">
-                     <h3 className="font-extrabold text-[#75525b] font-headline text-2xl tracking-[-0.02em]">The Boyfriend</h3>
+                     <h3 className="font-extrabold text-[#75525b] font-headline text-2xl tracking-[-0.02em]">Duddu</h3>
                      <p className="text-secondary text-xs tracking-[0.05em] uppercase font-label font-bold">Verified Reviewer</p>
                   </div>
                 </div>
@@ -181,7 +181,7 @@ export const ReviewCard: React.FC = () => {
             >
               <span className="material-symbols-outlined text-error text-6xl">lock_person</span>
               <h4 className="text-3xl font-extrabold text-primary font-headline">Access Denied</h4>
-              <p className="text-secondary leading-[1.6]">Sorry, only the boyfriend is authorized to review this product. Please consult with the management.</p>
+              <p className="text-secondary leading-[1.6]">Sorry, only Duddu is authorized to review this product. Please consult with the management.</p>
               <button 
                 className="w-full py-4 rounded-full btn-primary-gradient text-on-primary font-bold mt-4"
                 onClick={() => setShowAuthPopup(false)}
