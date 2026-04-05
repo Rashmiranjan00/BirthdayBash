@@ -43,7 +43,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-hidden">
       <AnimatePresence>
         {isLoading && <LoadingScreen onComplete={handleLoadingComplete} key="loading-screen" />}
       </AnimatePresence>
@@ -146,7 +146,7 @@ function App() {
                     <span className="material-symbols-outlined text-rose-500 text-7xl animate-bounce" style={{ fontVariationSettings: "'FILL' 1" }}>favorite</span>
                     <h4 className="text-3xl font-extrabold text-primary font-headline">Secret Level Unlocked ❤️</h4>
                     <div className="space-y-4">
-                      <p className="text-xl font-bold text-primary-dim">Congratulations. You discovered the hidden boyfriend feelings.</p>
+                      <p className="text-xl font-bold text-primary-dim">Congratulations. You discovered the hidden Duddu feelings.</p>
                       <p className="text-secondary text-lg leading-relaxed italic">"Out of billions of people in the world, I somehow found my favorite one. You're not just my girlfriend; you're my best friend, my home, and my favorite person to annoy. Happy birthday, Bubbu."</p>
                     </div>
                     <button 

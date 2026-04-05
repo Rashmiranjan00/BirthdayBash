@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const scanSteps = [
   'Initializing...', 
@@ -15,10 +16,22 @@ const moods = [
   { label: 'Extremely Happy', icon: 'celebration', color: 'text-pink-500', reason: "It's your birthday!", fix: 'More hugs and presents!' }
 ];
 
+const idleFaces = ['sentiment_very_satisfied', 'sentiment_neutral', 'sentiment_dissatisfied', 'sentiment_very_dissatisfied', 'sentiment_satisfied'];
+
 export const MoodDetector: React.FC = () => {
   const [isScanning, setIsScanning] = useState(false);
   const [stepIndex, setStepIndex] = useState(-1);
   const [result, setResult] = useState<typeof moods[0] | null>(null);
+
+  const [idleFaceIndex, setIdleFaceIndex] = useState(0);
+
+  useEffect(() => {
+    if (isScanning || result) return;
+    const interval = setInterval(() => {
+      setIdleFaceIndex(prev => (prev + 1) % idleFaces.length);
+    }, 1200);
+    return () => clearInterval(interval);
+  }, [isScanning, result]);
 
   const handleScan = () => {
     if (isScanning) return;
@@ -43,7 +56,24 @@ export const MoodDetector: React.FC = () => {
     <div className="glass-card p-10 rounded-xl shadow-xl flex flex-col items-center text-center space-y-8 relative overflow-hidden h-full">
       <div className="absolute top-0 left-0 w-full h-1 bg-primary-fixed"></div>
       <div className="space-y-2">
-        <h3 className="text-2xl font-bold text-primary font-headline">AI Girlfriend Mood Detector 🤖</h3>
+        <h3 className="text-2xl font-bold text-primary font-headline flex justify-center items-center">
+          AI Girlfriend Mood Detector
+          <span className="inline-block relative w-[1.2em] h-[1.2em] ml-2">
+            <AnimatePresence mode="wait">
+              <motion.span 
+                key={result ? result.icon : idleFaceIndex}
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.5 }}
+                transition={{ duration: 0.3 }}
+                className={`material-symbols-outlined absolute inset-0 flex items-center justify-center ${result ? result.color : 'text-primary'}`}
+                style={{ fontVariationSettings: "'FILL' 1", fontSize: '1.2em' }}
+              >
+                {result ? result.icon : idleFaces[idleFaceIndex]}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+        </h3>
         <p className="text-secondary text-sm">Real-time biological signal analysis</p>
       </div>
 
